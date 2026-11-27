@@ -14,6 +14,7 @@
 }
 h1 {
     text-align: center;
+    font-size: clamp(20px, 2vw, 50px);
 }
 .profilDiv {
     padding: 3%;

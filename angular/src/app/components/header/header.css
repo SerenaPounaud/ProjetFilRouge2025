@@ -35,7 +35,7 @@ nav {
   line-height: 1;
 }
 nav a {
-  font-size: clamp(8px, 2vw, 20px);
+  font-size: clamp(10px, 2vw, 20px);
   text-decoration: none;
   cursor: pointer;
 }

@@ -6,7 +6,7 @@
         <app-profil-recettes-form (recipeCreated)="addRecipe($event)" [recette]="recetteToEdit"></app-profil-recettes-form>
     </div>
     <div class="mesRecettes">
-        <h2>Mes recettes :</h2>
+        <h2>Mes recettes</h2>
         <div class="recettesUsers">
             <!--@input-->
             @for(recipeUser of recipes$ | async; track recipeUser._id; let i=$index){

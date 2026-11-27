@@ -1,6 +1,6 @@
 .user_nav {
     display: flex;
-    margin-bottom: 2%;
+    margin-bottom: clamp(20px, 2vw, 40px);
     justify-content: center;
     gap: 5%;
     font-size: clamp(10px, 2vw, 20px);
@@ -22,8 +22,8 @@
 .section {
     border-top: 3px solid;
     border-bottom: 3px solid;
-    border-image: linear-gradient(to right, #f06525, #c9cd4e) 1;
-    margin-inline: -6rem;
+    border-image: linear-gradient(to right, transparent, #f06525 10%, #c9cd4e 90%, transparent) 1;
     padding: 2rem;
 }
+
 

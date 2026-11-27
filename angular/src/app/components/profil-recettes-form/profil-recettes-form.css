@@ -5,13 +5,26 @@
 }
 #form_recette {
     margin-top: 3%;
-    width: 70%;
+    text-align: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 fieldset {
     border: none;
 }
 fieldset legend {
     margin: auto auto 5% auto;
+}
+.divCuisson {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    height: clamp(50px, 2vw, 100px);
+}
+.divCuissonH > label, .divCuissonM > label {
+    margin-right: 5px;
 }
 #form_recette input {
     border-radius: 10px;
@@ -27,7 +40,7 @@ fieldset legend {
     cursor: pointer;
     padding: 3%;
 }
-.divRecetteImg label, .divInstruction label {
+.divRecetteImg label, .divInstruction label, .inputIngredients label {
     display: block;
 }
 .listeIngredients {
@@ -55,9 +68,9 @@ fieldset legend {
 }
 .divInstruction textarea {
     border-radius: 10px;
-    width: 100%;
     padding: 3%;
-    height: 25vw;
+    height: clamp(150px, 25vw, 500px);
+    width: 70vw;
 }
 .divInstruction label {
     margin: 4% 0;
@@ -73,7 +86,10 @@ fieldset legend {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction: column;
+    gap: 5px;
 }
+
 #mot_cle_list {
     padding: 0;
     display: flex;
@@ -91,14 +107,17 @@ fieldset legend {
     white-space: nowrap;
     text-overflow: ellipsis; /*ajoute les ... quand le texte est coupé*/
 }
-@media (min-width: 1200px) {
+
+
+@media (min-width: 1000px) {
+.ajoutRecette {
+    display: flex;
+}
 .divInstruction textarea {
-  height: 15vw;
+    height: clamp(150px, 20vw, 300px);
+    width: 30vw;
 }
 #form_recette {
     width: 100%;
-}
-.inputIngredients label {
-    display: block;
 }
 }
