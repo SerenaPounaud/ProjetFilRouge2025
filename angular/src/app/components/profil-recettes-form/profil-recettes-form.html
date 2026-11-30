@@ -95,7 +95,7 @@
                 @for(ingredient of ingredientsList; track ingredient; let i = $index){
                     <li>
                         {{ ingredient }}
-                        <button type="button" (click)="removeIngredient(i)">X</button>
+                        <button type="button" class="btnRemoveIngredient" (click)="removeIngredient(i)">X</button>
                     </li>
                 }
             </ul>
@@ -134,7 +134,7 @@
                 @for(motCle of tagsList; track motCle; let i = $index){
                     <li>
                         {{ motCle }}
-                        <button type="button" (click)="removeTag(i)">X</button>
+                        <button type="button" class="btnRemoveTag" (click)="removeTag(i)">X</button>
                     </li>
                 }
             </ul>

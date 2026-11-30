@@ -1,7 +1,8 @@
 .error {
-  color: red;
-  font-size: 0.9rem;
-  margin-top: 4px;
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 4px;
+    white-space: nowrap;
 }
 #form_recette {
     margin-top: 3%;
@@ -43,14 +44,19 @@ fieldset legend {
 .divRecetteImg label, .divInstruction label, .inputIngredients label {
     display: block;
 }
-.listeIngredients {
-    text-align: initial;
+.listeIngredients, .listeMotsCles {
+    text-align: left;
 }
-#ingredient_list {
+.listeIngredients ul, .listeMotsCles ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(10, auto);
+    grid-auto-columns: 1fr;
+    font-size: clamp(10px, 2vw, 15px);
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+}
+.listeIngredients li, .listeMotsCles li {
+    white-space: nowrap;
 }
 #ingredient_list li {
     display: flex;
@@ -81,6 +87,18 @@ fieldset legend {
 #btn_recette:disabled {
   background-color: grey;
   cursor: not-allowed;
+}
+.btnRemoveIngredient, .btnRemoveTag {
+    border: solid 1px;
+    background-color: gainsboro;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 3px 6px;
+}
+.btnRemoveIngredient:hover, .btnRemoveTag:hover {
+    background-color: #c62828;
+    color: white;
+    border-color: white;
 }
 .inputMotsCles {
     display: flex;
