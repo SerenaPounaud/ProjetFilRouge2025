@@ -81,14 +81,27 @@
     <div class="divIngredients">
         <div class="inputIngredients">
             <label for="ingredients">Ajoutez vos ingrédients et leurs quantités (un par un)</label>
-            <input type="text" formControlName="ingredients" id="ingredients" name="ingredients" placeholder="100g Tomates" maxlength="20" autocomplete="off">
+            <div class="divBtnInputIngredients">
+                <input 
+                type="text" 
+                formControlName="ingredients" 
+                id="ingredients" 
+                name="ingredients" 
+                placeholder="100g Tomates" 
+                maxlength="20" 
+                autocomplete="off" 
+                (input)="ingredientAlreadyExists = false">
+                <button type="button" (click)="addIngredient()" id="btnIngredients" aria-label="Ajouter un ingrédient">Ajouter</button>
+            </div>
+                @if(ingredientAlreadyExists) {
+                    <div class="error">Cet ingrédient existe déjà</div>
+                }
                 @if(ingredientsList.length === 0 && (addRecipeForm.get('ingredients')?.touched || addRecipeForm.get('ingredients')?.dirty)) {
                     <div class="error">Ajoutez au moins un ingrédient</div>
                 }               
                 @if(addRecipeForm.get('ingredients')?.errors?.['maxlength']) {
                     <div class="error">Maximum 20 caractères par mot clé</div>
                 }
-            <button type="button" (click)="addIngredient()" id="btnIngredients" aria-label="Ajouter un ingrédient">Ajouter</button>
         </div>
         <div class="listeIngredients">
             <ul>
@@ -117,7 +130,21 @@
     <div class="divMotsCles">
         <div class="inputMotsCles">
             <label for="tags">Mots clés (un par un)</label>
-            <input type="text" formControlName="tags"  id="tags" name="tags" placeholder="Ex : Fromage" minlength="3" maxlength="20" autocomplete="off">
+            <div class="divBtnInputTags">
+                <input 
+                type="text" 
+                formControlName="tags"  
+                id="tags" name="tags" 
+                placeholder="Ex : Fromage" 
+                minlength="3" 
+                maxlength="20" 
+                autocomplete="off" 
+                (input)="tagAlreadyExists = false">
+                <button type="button" (click)="addTag()" id="btnMotsCles" aria-label="Ajouter un mot clé">Ajouter</button>
+            </div>
+                @if(tagAlreadyExists) {
+                    <div class="error">Ce mot clé existe déjà</div>
+                }
                 @if(tagsList.length === 0 && (addRecipeForm.get('tags')?.touched || addRecipeForm.get('tags')?.dirty)) {
                 <div class="error">Ajoutez au moins un mot clé</div>
                 }
@@ -126,7 +153,6 @@
                     } @else if (addRecipeForm.get('tags')?.errors?.['minlength']) {
                     <div class="error">Minimum 3 caractères</div>
                 }
-            <button type="button" (click)="addTag()" id="btnMotsCles" aria-label="Ajouter un mot clé">Ajouter</button>
         </div>
 
         <div class="listeMotsCles">

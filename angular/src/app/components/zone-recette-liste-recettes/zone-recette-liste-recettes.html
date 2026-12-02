@@ -1,6 +1,6 @@
 <div class="carte-recette" (click)="voirRecette()">
     <div class="h2Recette">
-        <h2>{{ recipes.nomRecette }}</h2>
+        <h2>{{ recipes.nomRecette | titlecase }}</h2>
     </div>
     <img [src]="recipes.img" [alt]="recipes.nomRecette">
     <p>Créée par : {{ recipes.user?.firstname }} {{ recipes.user?.lastname }}</p>

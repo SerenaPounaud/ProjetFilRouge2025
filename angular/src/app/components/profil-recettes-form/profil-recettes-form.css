@@ -26,6 +26,7 @@ fieldset legend {
 }
 .divCuissonH > label, .divCuissonM > label {
     margin-right: 5px;
+    white-space: nowrap;
 }
 #form_recette input {
     border-radius: 10px;
@@ -63,11 +64,10 @@ fieldset legend {
     justify-content: space-between;
     width: 45%;
 }
-.texteIngredient {
-    flex: 1;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis; /*ajoute les ... quand le texte est coupé*/
+.divBtnInputIngredients, .divBtnInputTags {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 .divMotsCles label {
     text-wrap: nowrap;

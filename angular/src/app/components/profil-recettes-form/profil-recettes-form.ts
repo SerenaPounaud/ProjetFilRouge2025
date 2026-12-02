@@ -15,6 +15,9 @@ export class ProfilRecettesForm {
   ingredientsList: string[] = [];
   tagsList: string[] = [];
 
+  ingredientAlreadyExists = false;
+  tagAlreadyExists = false;
+
   @Input() recette: any; //permet d'envoyer une recette
   @ViewChild('fileInput') fileInput!: ElementRef; //récupère l'élément du template
   @Output() recipeCreated = new EventEmitter<any>(); //envoi un event au parent
@@ -33,9 +36,15 @@ export class ProfilRecettesForm {
   });
 }
   // gestion img
-  selectImg(event: Event): void {
+selectImg(event: Event): void {
   const file = (event.target as HTMLInputElement).files?.[0]; //récupère le fichier sélectionné
   if (!file) return;
+
+  // Limite de 5 Mo
+  if (file.size > 5 * 1024 * 1024) {
+    alert("L'image ne doit pas dépasser 5 Mo");
+    return;
+  }
 
   this.selectedFile = file; //stock l'img dedans
 
@@ -51,7 +60,14 @@ export class ProfilRecettesForm {
 addIngredient(): void {
   const value = this.addRecipeForm.value.ingredients?.trim(); //s'exécute seulement si ingredients existe et n’est pas null/undefined
 
-  if (value && !this.ingredientsList.includes(value)) { //vérifie si pas vide + doublons
+  this.ingredientAlreadyExists = false; //réinitialise le message
+
+  if (value && this.ingredientsList.includes(value)) { //vérifie si pas vide + doublons
+    this.ingredientAlreadyExists = true;
+    return;
+  }
+
+  if (value) {
     this.ingredientsList.push(value);
     this.addRecipeForm.patchValue({ ingredients: '' }); //vide le champ
   }
@@ -63,8 +79,21 @@ removeIngredient(i: number): void {
 // gestion liste mots clés
 addTag(): void {
   const value = this.addRecipeForm.value.tags?.trim();
+  const tagControl = this.addRecipeForm.get('tags');
 
-  if (value && !this.tagsList.includes(value)) {
+  this.tagAlreadyExists = false;
+
+  if(!tagControl?.valid || !value) {
+    tagControl?.markAsTouched(); //marque le champ comme touché pour afficher les erreurs
+    return;
+  }
+
+  if (value && this.tagsList.includes(value)) { //vérifie si pas vide + doublons
+    this.tagAlreadyExists = true;
+    return;
+  }
+
+  if (value) {
     this.tagsList.push(value);
     this.addRecipeForm.patchValue({ tags: '' });
   }

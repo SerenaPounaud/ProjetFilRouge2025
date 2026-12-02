@@ -32,7 +32,7 @@ app.use(helmet({ //ajout headers htpp de sécurité
 })
 );
 
-app.use(express.json({limit: "10kb"})); //permet d'utiliser des données json + protection DOS
+app.use(express.json({limit: "5mb"})); //permet d'utiliser des données json + protection DOS
 
 //connexion routes
 app.use("/api", apiLimiter); //limite le nombre de req globale

@@ -1,5 +1,5 @@
 <div class="recettes">
-    <h2>{{recipe.nomRecette}}</h2>
+    <h2>{{recipe.nomRecette | titlecase }}</h2>
     <img [src]="recipe.img" [alt]="recipe.img">
     <p>Créé le : {{ recipe.dateAjout | date:'dd/MM/yyyy' }}</p>
     <div class="zoneBtn">
