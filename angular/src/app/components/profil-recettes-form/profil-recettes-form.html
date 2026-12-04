@@ -1,26 +1,29 @@
 <form [formGroup]="addRecipeForm" (ngSubmit)="addRecipe()" method="POST" id="form_recette" enctype="multipart/form-data" novalidate>
 
     <div class="divRecetteImg">
-        <label for="nomRecette">Nom de la recette</label>
-        <input type="text" id="nomRecette" formControlName="nomRecette" name="nomRecette" placeholder="Nom de la recette" maxlength="30" autocomplete="off">
-            @if(addRecipeForm.get('nomRecette')?.invalid && (addRecipeForm.get('nomRecette')?.touched || addRecipeForm.get('nomRecette')?.dirty)) {
-                @if(addRecipeForm.get('nomRecette')?.errors?.['required']){
-                <div class="error">Ce champ est obligatoire</div>
-                } @else if (addRecipeForm.get('nomRecette')?.errors?.['maxlength']) {
-                    <div class="error">Maximum 30 caractères</div>
-                }  
-            }
-
-        <label for="img">Image</label>
-        <input type="file" #fileInput (change)="selectImg($event)" id="img" name="img" accept="image/*">
-            @if(!previewImg && (addRecipeForm.touched || addRecipeForm.dirty)) {
-                <div class="error">L'image est obligatoire</div>
-            }
-            @if(previewImg){
-                <img [src]="previewImg" alt="preview" width="200">
-            }
-
+        <div>
+            <label for="nomRecette">Nom de la recette</label>
+            <input type="text" id="nomRecette" formControlName="nomRecette" name="nomRecette" placeholder="Nom de la recette" maxlength="30" autocomplete="off">
+                @if(addRecipeForm.get('nomRecette')?.invalid && (addRecipeForm.get('nomRecette')?.touched || addRecipeForm.get('nomRecette')?.dirty)) {
+                    @if(addRecipeForm.get('nomRecette')?.errors?.['required']){
+                    <div class="error">Ce champ est obligatoire</div>
+                    } @else if (addRecipeForm.get('nomRecette')?.errors?.['maxlength']) {
+                        <div class="error">Maximum 30 caractères</div>
+                    }  
+                }
+        </div>
+        <div class="divImg">
+            <label for="img">Image <br>Format acceptés : png, jpeg, jpg, webp, avif</label>
+            <input type="file" #fileInput (change)="selectImg($event)" id="img" name="img" accept="image/*">
+                @if(!previewImg && (addRecipeForm.touched || addRecipeForm.dirty)) {
+                    <div class="error">L'image est obligatoire</div>
+                }
+                @if(previewImg){
+                    <img [src]="previewImg" alt="preview" width="200">
+                }
+        </div>
     </div>
+
     <fieldset>
         <legend>Temps de cuisson</legend>
         <div class="divCuisson">
@@ -62,7 +65,6 @@
                 }
             </div>
         </div>
-
     </fieldset>
 
     <div>

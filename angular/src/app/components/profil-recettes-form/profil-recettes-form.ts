@@ -42,7 +42,7 @@ selectImg(event: Event): void {
 
   // Limite de 5 Mo
   if (file.size > 5 * 1024 * 1024) {
-    alert("L'image ne doit pas dépasser 5 Mo");
+      alert("L'image ne doit pas dépasser 5 Mo");
     return;
   }
 

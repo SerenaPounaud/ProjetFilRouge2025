@@ -12,6 +12,14 @@
     flex-direction: column;
     gap: 10px;
 }
+.divRecetteImg {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.divImg > label{
+    white-space: nowrap;
+}
 fieldset {
     border: none;
 }

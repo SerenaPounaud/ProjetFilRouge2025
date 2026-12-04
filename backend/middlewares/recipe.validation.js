@@ -8,8 +8,8 @@ export const validateRecipe = (req, res, next) => {
             "string.max" : "Maximum 30 caractères",
             "any.required" : "Le nom est obligatoire"
         }),
-        img: Joi.string().pattern(/^data:image\/(png|jpeg|jpg|webp);base64,/).required().messages({
-            "string.pattern.base": "L'image doit être une image valide (png, jpeg, jpg, webp en base64)",
+        img: Joi.string().pattern(/^data:image\/(png|jpeg|jpg|webp|avif);base64,/).required().messages({
+            "string.pattern.base": "L'image doit être une image valide (png, jpeg, jpg, webp, avif en base64)",
             "any.required": "L'image est obligatoire"
         }),
         temps: Joi.string().pattern(/^\d+h\d{1,2}$/).required().messages({
