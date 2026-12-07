@@ -13,7 +13,7 @@ h2 {
 .cardUsers {
     width: clamp(100px, 8vw, 200px);
     margin: clamp(10px, 2vw, 20px);
-    font-size: clamp(10px, 2vw, 15px);
+    font-size: clamp(10px, 1vw, 15px);
 }
 
 @media (min-width: 1000px) {

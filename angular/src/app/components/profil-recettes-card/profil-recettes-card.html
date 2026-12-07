@@ -2,7 +2,7 @@
     <div class="h2Recette">
         <h2>{{recipe.nomRecette | titlecase }}</h2>
     </div>
-    <img [src]="recipe.img" [alt]="recipe.img">
+    <img [src]="recipe.img" [alt]="recipe.nomRecette">
     <p>Créé le : {{ recipe.dateAjout | date:'dd/MM/yyyy' }}</p>
     <div class="zoneBtn">
         <button type="button" (click)="removeRecetteUser()" class="btnDelete" title="Supprimer"><mat-icon>delete</mat-icon></button>

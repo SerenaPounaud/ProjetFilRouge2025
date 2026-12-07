@@ -1,4 +1,4 @@
-import { Component, OnInit} from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ProfilRecettesCard } from '../profil-recettes-card/profil-recettes-card';
 import { ProfilRecettesForm } from '../profil-recettes-form/profil-recettes-form';
@@ -15,6 +15,8 @@ import { AsyncPipe } from '@angular/common';
 export class ProfilRecettes implements OnInit {
   recetteToEdit: any = null; //index de la recette à éditer, null si création
   recipes$!:Observable<any[]>; //récupère immédiatement les recettes || + tard
+
+  @ViewChild('formulaire') formulaire!: ElementRef; //récupère l'élément du template
 
   constructor(private rService:RecetteService){} //injecte le crud
   
@@ -63,6 +65,13 @@ editRecette(recette: any): void {
     return;
   }
   this.recetteToEdit = recette; //met la recette dedans
+
+  setTimeout(() => { //attend que le formulaire soit affiché
+    this.formulaire.nativeElement.scrollIntoView({ //fait défiler la page jusqu'au formulaire
+      behavior: 'smooth',
+      block: 'start' 
+    }); 
+  });
 }
 
 private refresh(): void { //recharge toutes les recettes de l'user depuis l'api
