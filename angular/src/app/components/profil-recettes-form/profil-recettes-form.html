@@ -168,5 +168,11 @@
             </ul>
         </div>
     </div>
-    <button [disabled]="!formValid()" type="submit" id="btn_recette">Enregistrer</button>
+    <div class="BtnValidForm">
+        <button [disabled]="!formValid()" type="submit" id="btn_recette">Enregistrer</button>
+        @if (recette) {
+            <button type="button" (click)="cancelEdit()" id="btnCancel">Annuler</button>
+        }
+    </div>
+
 </form>

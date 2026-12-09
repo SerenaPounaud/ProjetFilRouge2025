@@ -77,4 +77,8 @@ editRecette(recette: any): void {
 private refresh(): void { //recharge toutes les recettes de l'user depuis l'api
   this.recipes$ = this.rService.getMyRecipes();
 }
+
+cancelEdit(): void {
+  this.recetteToEdit = null;
+}
 }

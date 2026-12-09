@@ -2,6 +2,9 @@ h1 {
     text-align: center;
     font-size: clamp(20px, 2vw, 50px);
 }
+.ajoutRecette {
+    margin-top: 50px;
+}
 h2 {
     text-align: center;
 }

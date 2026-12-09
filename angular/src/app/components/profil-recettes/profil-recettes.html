@@ -3,7 +3,11 @@
     <div class="ajoutRecetteForm" #formulaire>
         <h2>{{recetteToEdit ? 'Modifier la recette' : 'Créer une recette'}}</h2>
         <!--@output-->
-        <app-profil-recettes-form (recipeCreated)="addRecipe($event)" [recette]="recetteToEdit"></app-profil-recettes-form>
+        <app-profil-recettes-form 
+        (recipeCreated)="addRecipe($event)" 
+        [recette]="recetteToEdit" 
+        (editCancelled)="cancelEdit()">
+        </app-profil-recettes-form>
     </div>
     <div class="mesRecettes">
         <h2>Mes recettes</h2>

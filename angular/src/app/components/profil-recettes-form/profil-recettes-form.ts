@@ -21,6 +21,7 @@ export class ProfilRecettesForm {
   @Input() recette: any; //permet d'envoyer une recette
   @ViewChild('fileInput') fileInput!: ElementRef; //récupère l'élément du template
   @Output() recipeCreated = new EventEmitter<any>(); //envoi un event au parent
+  @Output() editCancelled = new EventEmitter<void>();
 
   constructor(private fb: FormBuilder) {}
 
@@ -123,6 +124,11 @@ resetForm(): void {
     this.fileInput.nativeElement.value='';
   }
 };
+
+cancelEdit(): void {
+  this.resetForm();
+  this.editCancelled.emit();
+}
 
 // ajout recette
 addRecipe(): void {
