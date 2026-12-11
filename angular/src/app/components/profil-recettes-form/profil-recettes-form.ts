@@ -1,5 +1,6 @@
 import { Component, ElementRef, EventEmitter, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RecetteService } from '../../services/recette-service';
 
 @Component({
   selector: 'app-profil-recettes-form',
@@ -14,6 +15,7 @@ export class ProfilRecettesForm {
   previewImg: string | ArrayBuffer | null = null; //aperçu img,(arraybuffer = binaire brut/pdf/audio)
   ingredientsList: string[] = [];
   tagsList: string[] = [];
+  categories: string[] = [];
 
   ingredientAlreadyExists = false;
   tagAlreadyExists = false;
@@ -23,7 +25,7 @@ export class ProfilRecettesForm {
   @Output() recipeCreated = new EventEmitter<any>(); //envoi un event au parent
   @Output() editCancelled = new EventEmitter<void>();
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder, private recetteService: RecetteService) {}
 
   ngOnInit(): void {
   this.addRecipeForm = this.fb.group({
@@ -34,6 +36,16 @@ export class ProfilRecettesForm {
     ingredients: ['', [Validators.maxLength(20)]],
     instructions: ['', [Validators.required, Validators.maxLength(60000)]],
     tags: ['', [Validators.maxLength(20), Validators.minLength(3)]],
+    categorie: ['', Validators.required]
+  });
+
+  this.recetteService.getCategories().subscribe({
+    next: (categories) => {
+      this.categories = categories;
+    },
+    error: (error) => {
+      console.error("Erreur récupération catégories :", error);
+    }
   });
 }
   // gestion img
@@ -130,6 +142,7 @@ cancelEdit(): void {
   this.editCancelled.emit();
 }
 
+
 // ajout recette
 addRecipe(): void {
   if (!this.formValid()) return;
@@ -144,7 +157,8 @@ addRecipe(): void {
     nbPersonnes: form.nbPersonnes,
     ingredients: this.ingredientsList,
     instructions: form.instructions,
-    tags: this.tagsList
+    tags: this.tagsList,
+    categorie: form.categorie
   };
   this.recipeCreated.emit({
     recipe: newRecipe
@@ -164,7 +178,8 @@ ngOnChanges(changes: SimpleChanges): void { //détecte les changements des @Inpu
       heures: temps[0], //index du tab
       minutes: temps[1],
       nbPersonnes: this.recette.nbPersonnes,
-      instructions: this.recette.instructions
+      instructions: this.recette.instructions,
+      categorie: this.recette.categorie
     });
 
     this.ingredientsList = [...this.recette.ingredients]; //copie le tab original

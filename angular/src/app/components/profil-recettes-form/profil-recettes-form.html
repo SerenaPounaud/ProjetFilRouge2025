@@ -92,7 +92,8 @@
                 placeholder="100g Tomates" 
                 maxlength="20" 
                 autocomplete="off" 
-                (input)="ingredientAlreadyExists = false">
+                (input)="ingredientAlreadyExists = false"
+                (keydown.enter)="addIngredient(); $event.preventDefault()"> //empêche la validation du formulaire avec entrée
                 <button type="button" (click)="addIngredient()" id="btnIngredients" aria-label="Ajouter un ingrédient">Ajouter</button>
             </div>
                 @if(ingredientAlreadyExists) {
@@ -141,7 +142,8 @@
                 minlength="3" 
                 maxlength="20" 
                 autocomplete="off" 
-                (input)="tagAlreadyExists = false">
+                (input)="tagAlreadyExists = false"
+                (keydown.enter)="addTag(); $event.preventDefault()">
                 <button type="button" (click)="addTag()" id="btnMotsCles" aria-label="Ajouter un mot clé">Ajouter</button>
             </div>
                 @if(tagAlreadyExists) {
@@ -168,6 +170,17 @@
             </ul>
         </div>
     </div>
+    <label for="categorie">Catégorie de la recette</label>
+
+    <select id="categorie" formControlName="categorie">
+        <option value="" disabled>Choisir une catégorie</option>
+            @for (category of categories; track category) {
+                <option [value]="category">
+                    {{ category }}
+                </option>
+            }
+    </select>
+
     <div class="BtnValidForm">
         <button [disabled]="!formValid()" type="submit" id="btn_recette">Enregistrer</button>
         @if (recette) {
