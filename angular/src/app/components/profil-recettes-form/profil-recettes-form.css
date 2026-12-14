@@ -10,18 +10,15 @@
     align-items: center;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-}
-.divRecetteImg {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    gap: 15px;
 }
 .divImg > label{
     white-space: nowrap;
 }
 fieldset {
     border: none;
+    margin: 0;
+    padding: 0;
 }
 fieldset legend {
     margin: auto auto 5% auto;
@@ -50,7 +47,7 @@ fieldset legend {
     cursor: pointer;
     padding: clamp(5px, 2vw, 10px);
 }
-.divRecetteImg label, .divInstruction label, .inputIngredients label {
+.divImg label, .divInstruction label, .inputIngredients label {
     display: block;
 }
 .listeIngredients, .listeMotsCles {
@@ -91,12 +88,13 @@ fieldset legend {
     margin: 4% 0;
 }
 .BtnValidForm {
+    margin-top: 40px;
     display: flex;
-    gap: 15px;
+    gap: 20px;
 }
 #btn_recette:disabled {
-  background-color: grey;
-  cursor: not-allowed;
+    background-color: grey;
+    cursor: not-allowed;
 }
 .btnRemoveIngredient, .btnRemoveTag {
     border: solid 1px;
@@ -110,7 +108,7 @@ fieldset legend {
     color: white;
     border-color: white;
 }
-.inputMotsCles {
+.inputMotsCles, .divCategorie {
     display: flex;
     align-items: center;
     justify-content: center;

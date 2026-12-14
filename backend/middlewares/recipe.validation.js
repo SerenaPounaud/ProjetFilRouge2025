@@ -55,6 +55,10 @@ export const validateRecipe = (req, res, next) => {
                 "array.min": "Il faut au moins un mot-clé",
                 "any.required": "Les mots-clés sont obligatoires"
             }),
+        categorie: Joi.string().required().messages({
+            "string.empty": "La catégorie est obligatoire",
+            "any.required": "La catégorie est obligatoire"
+        }),
     });
     // vérifie si le body respecte le schema + montre toutes les erreurs
     const {error} = Schema.validate(req.body, {abortEarly: false, allowUnknown: false}); 

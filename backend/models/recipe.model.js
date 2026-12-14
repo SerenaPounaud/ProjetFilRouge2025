@@ -5,18 +5,32 @@ const { Schema, model } = mongoose;
 const recipeSchema = new Schema(
     {
         nomRecette: {type: String, required: true},
-        img: {type: String, default: null},
-        temps: {type: String, default: null},
+        img: {type: String, required: true},
+        temps: {type: String, required: true},
         nbPersonnes: {
             type: Number, 
-            default: null, 
+            required: true, 
             min: 1,
             max: 10
         },
-        ingredients: {type: [String], default: []},
-        instructions: {type: String, default: null},
-        categorie: {type: String, default: null},
-        tags: {type: [String], default: []},
+        ingredients: {
+            type: [String], 
+            required: true,
+            validate: {
+                validator: value => value.length > 0,
+                message: "Il faut au moins un ingrédient"
+            }
+        },
+        instructions: {type: String, required: true},
+        categorie: {type: String, required: true},
+        tags: {
+            type: [String], 
+            required: true,
+            validate: {
+                validator: value => value.length > 0,
+                message: "Il faut au moins un mot-clé"
+            }
+        },
         source: {
             type: String,
             enum: ["local", "themealdb"],
