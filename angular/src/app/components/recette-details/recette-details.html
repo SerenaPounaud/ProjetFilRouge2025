@@ -123,7 +123,8 @@
           [currentUser]="currentUser" 
           [isConnected]="isConnected" 
           (commentaireSupprime)="onCommentaireSupprime($event)" 
-          class="divCommentaires"></app-commentaire>
+          class="divCommentaires">
+        </app-commentaire>
         }
       } @else {
         <p class="aucun-commentaire">Aucun commentaire pour le moment.</p>
@@ -176,7 +177,7 @@
             </select>
             @if(commentaireForm.get('note')?.invalid && (commentaireForm.get('note')?.touched || commentaireForm.get('note')?.dirty)) {
                 @if(commentaireForm.get('note')?.errors?.['required']){
-                <div class="error">Ce champ est obligatoire</div>
+                  <div class="error">Ce champ est obligatoire</div>
                 }  
             }
           </div>
